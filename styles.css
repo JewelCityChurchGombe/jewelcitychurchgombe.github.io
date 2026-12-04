@@ -85,6 +85,19 @@ nav.links.open{display:flex}
 .facts span{font-size:.95rem}
 .split{gap:2rem}
 }
+/* Give modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(46,6,12,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:1.4rem}
+.modal-backdrop[hidden]{display:none}
+.modal{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(46,6,12,.35);max-width:420px;width:100%;padding:2.4rem 2.2rem 2.2rem;position:relative;animation:modal-pop .25s ease}
+@keyframes modal-pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal h3{font-size:1.6rem;margin-bottom:.4rem}
+.modal-sub{color:var(--muted);font-size:.95rem;margin-bottom:1.4rem}
+.bank{display:grid;gap:1.1rem;margin:0 0 1.7rem}
+.bank dt{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.2rem}
+.bank dd{margin:0;font-weight:600;color:var(--maroon);font-size:1.05rem;overflow-wrap:anywhere}
+.modal-close{position:absolute;top:.9rem;right:.9rem;background:none;border:none;font-size:1rem;cursor:pointer;color:var(--muted);padding:.4rem;line-height:1;border-radius:50%}
+.modal-close:hover{color:var(--maroon);background:rgba(46,6,12,.06)}
+
 /* footer */
 footer.site{background:var(--maroon-deep);color:#D9C6C6;padding:3.2rem 0 2rem;margin-top:0}
 footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
