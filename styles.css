@@ -77,6 +77,14 @@ nav.links.open{display:flex}
 .facts{display:grid;gap:1rem;margin-top:1.4rem}
 .facts div{display:flex;gap:.9rem;align-items:flex-start}
 .facts strong{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
+/* facts rows: stack on small screens so long values (the office email) never overflow */
+.facts span{overflow-wrap:anywhere}
+@media(max-width:640px){
+.facts div{display:block}
+.facts strong{margin-bottom:.35rem}
+.facts span{font-size:.95rem}
+.split{gap:2rem}
+}
 /* footer */
 footer.site{background:var(--maroon-deep);color:#D9C6C6;padding:3.2rem 0 2rem;margin-top:0}
 footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
