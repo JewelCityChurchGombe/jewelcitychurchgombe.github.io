@@ -83,7 +83,7 @@ for it in items:
 <link rel="icon" href="../favicon.png">
 </head>
 <body>
-{header.replace('href="media.html"','href="../media.html"').replace('href="index.html"','href="../index.html"').replace('href="about.html"','href="../about.html"').replace('href="leadership.html"','href="../leadership.html"').replace('href="ministries.html"','href="../ministries.html"').replace('href="give.html"','href="../give.html"').replace('href="contact.html"','href="../contact.html"').replace('src="logo-mark.png"','src="../logo-mark.png"').replace('class="active" href="../media.html"','href="../media.html" class="active"')}
+{header.replace('href="media.html"','href="../media.html"').replace('href="index.html"','href="../index.html"').replace('href="about.html"','href="../about.html"').replace('href="leadership.html"','href="../leadership.html"').replace('href="ministries.html"','href="../ministries.html"').replace('href="give.html"','href="../give.html"').replace('href="contact.html"','href="../contact.html"').replace('src="logo-mark.png"','src="../logo-mark.png"').replace('src="site.js"','src="../site.js"').replace('class="active" href="../media.html"','href="../media.html" class="active"')}
 <section class="pagehead"><div class="container transcript-head">
 <p class="kicker" style="color:var(--gold-soft)">{fmt_short(it["date"])}{(' &middot; '+html.escape(it['prog'])) if it['prog'] else ''}</p>
 <h1>{html.escape(it["title"])}</h1>
@@ -92,7 +92,7 @@ for it in items:
 <section class="section"><div class="container"><div class="transcript-body">{paras}</div>
 <div class="back-link"><a href="../media.html">&larr; Back to all sermons</a></div>
 </div></section>
-{footer.replace('href="index.html"','href="../index.html"').replace('href="about.html"','href="../about.html"').replace('href="media.html"','href="../media.html"').replace('href="contact.html"','href="../contact.html"').replace('href="give.html"','href="../give.html"').replace('src="logo-mark.png"','src="../logo-mark.png"')}
+{footer.replace('href="index.html"','href="../index.html"').replace('href="about.html"','href="../about.html"').replace('href="media.html"','href="../media.html"').replace('href="contact.html"','href="../contact.html"').replace('href="give.html"','href="../give.html"').replace('src="logo-mark.png"','src="../logo-mark.png"').replace('src="site.js"','src="../site.js"')}
 </body>
 </html>"""
     with open(f"transcripts/{it['slug']}.html","w") as f: f.write(page)
