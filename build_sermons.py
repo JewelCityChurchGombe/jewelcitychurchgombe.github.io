@@ -11,6 +11,7 @@ OVERRIDES = {
  "s15": {"title": "The Treasures of God, the Life of the Spirit, and the Race of Faith"},
  "s32": {"title": "The Place That Feeds You"},
  "s41": {"date": "2026-10-11"},
+ "s21": {"aliases": ["The Courtroom of Heaven: Understanding Righteousness, Judgment, and Divine Legal Order"]},
  "s33": {"title": "The Urgency to Pray and Shift"},
  "s29": {"title": "The Succession of the Seed: From Angelic Administration to the Commonwealth of the Nations"},
 }
@@ -58,7 +59,7 @@ def _title_word_preacher(tl):
     if not re.match(r"(pst|pastor|rev|sis|brother|bro|mr|mrs|dr|evang)",n.lower()): n="Pastor "+n
     return n.title() if n.isupper() else n
 
-def _is_meta_line(line, title):
+def _is_meta_line(line, title, aliases=()):
     """A header/front-matter line of the source document (church name, program,
     date, preacher, echoed title). Returns False to keep, 'PREACHER:<name>' or
     True to drop, 'TITLE' when the drop reason is a title echo."""
@@ -99,11 +100,12 @@ def _is_meta_line(line, title):
     if "sermon manuscript" in tl: return True
     if re.search(r"refined manuscript|prepared from the suppl",tl): return True
     nt=_norm(l)
-    tt=_norm(title)
-    if nt and tt and (nt==tt or (len(l)<120 and tt in nt) or (len(l)<120 and (nt.startswith(tt[:20]) or tt.startswith(nt[:20])))): return "TITLE"
+    for t in (title,)+tuple(aliases):
+        tt=_norm(t)
+        if nt and tt and (nt==tt or (len(l)<120 and tt in nt) or (len(l)<120 and (nt.startswith(tt[:20]) or tt.startswith(nt[:20])))): return "TITLE"
     return False
 
-def clean_body(body, title):
+def clean_body(body, title, aliases=()):
     """Drop the source document's own header block (repeated church/program/date/
     preacher/title lines) from the start of the body, plus page-number footers, so
     every transcript page opens on the sermon content itself."""
@@ -112,7 +114,7 @@ def clean_body(body, title):
         if idx>=8: stop=idx; break
         keep=[]; prev=None
         for l in p.split("\n"):
-            m=_is_meta_line(l,title)
+            m=_is_meta_line(l,title,aliases)
             if m:
                 if isinstance(m,str) and m.startswith("PREACHER:") and preacher is None: preacher=m[9:]
                 prev="TITLE" if m=="TITLE" else None
@@ -192,7 +194,7 @@ for path in sorted(glob.glob("_txt/*.txt")):
     title=ov.get("title",d.get("Title","Untitled")).strip().strip("*").strip()
     date=ov.get("date",d.get("Date","")).strip()
     preacher=d.get("Preacher","").strip()
-    body,found=clean_body(body,title)
+    body,found=clean_body(body,title,ov.get("aliases",()))
     preacher=preacher or found or ""
     slug=re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")[:60] or key
     if len(slug)==60 and "-" in slug: slug=slug[:slug.rfind("-")]
