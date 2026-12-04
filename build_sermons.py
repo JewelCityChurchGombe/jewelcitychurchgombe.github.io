@@ -100,7 +100,7 @@ def _is_meta_line(line, title):
     if re.search(r"refined manuscript|prepared from the suppl",tl): return True
     nt=_norm(l)
     tt=_norm(title)
-    if nt and tt and (nt==tt or (len(l)<120 and tt in nt) or (len(l)<120 and (nt.startswith(tt[:25]) or tt.startswith(nt[:25])))): return "TITLE"
+    if nt and tt and (nt==tt or (len(l)<120 and tt in nt) or (len(l)<120 and (nt.startswith(tt[:20]) or tt.startswith(nt[:20])))): return "TITLE"
     return False
 
 def clean_body(body, title):
@@ -109,7 +109,7 @@ def clean_body(body, title):
     every transcript page opens on the sermon content itself."""
     paras=body.split("\n\n"); out=[]; stop=len(paras); preacher=None
     for idx,p in enumerate(paras):
-        if idx>=4: stop=idx; break
+        if idx>=8: stop=idx; break
         keep=[]; prev=None
         for l in p.split("\n"):
             m=_is_meta_line(l,title)
