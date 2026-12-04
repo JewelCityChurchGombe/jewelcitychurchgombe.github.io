@@ -102,13 +102,34 @@ for it in items:
     tag=f'<span class="s-tag">{html.escape(it["prog"])}</span>' if it["prog"] else ""
     cards.append(f'<a class="sermon-card" href="transcripts/{it["slug"]}.html"><span class="s-date">{fmt_short(it["date"])}</span>{tag}<h3>{html.escape(it["title"])}</h3><p>{html.escape(excerpt(it["body"]))}</p><span class="go">Read transcript &rarr;</span></a>')
 grid="\n".join(cards)
-archive=f'''<section class="section section-alt"><div class="container">
+PAGER_JS = """<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.sermon-card')),per=12,page=0,
+      pages=Math.ceil(cards.length/per),p=document.getElementById('sermon-pager');
+  if(pages<2){return}
+  function render(){
+    cards.forEach(function(c,i){c.style.display=(i>=page*per&&i<(page+1)*per)?'':'none'});
+    p.innerHTML='';
+    function b(l,fn,dis,act){var e=document.createElement('button');e.textContent=l;e.disabled=dis;
+      if(act)e.className='active';e.onclick=function(){fn();render()};p.appendChild(e)}
+    b('\u2039 Prev',function(){page--},page===0);
+    for(var i=0;i<pages;i++)(function(i){b(String(i+1),function(){page=i},false,i===page)})(i);
+    b('Next \u203a',function(){page++},page===pages-1);
+    var top=document.getElementById('archive-top');
+    if(window.scrollY>top.offsetTop){window.scrollTo({top:top.offsetTop-70,behavior:'smooth'})}
+  }
+  render();
+})();
+</script>"""
+archive=f'''<section class="section section-alt" id="archive-top"><div class="container">
 <p class="kicker">Message archive</p>
 <h2 style="font-size:2.1rem;margin-bottom:1rem">Sermon transcripts</h2>
 <p class="lead">The full text of the messages preached in this house, from Pastor Shehu Makama and other ministers, newest first. Every new message is added here as soon as its transcript is ready.</p>
 <div class="sermon-grid">
 {grid}
 </div>
+<div class="pager" id="sermon-pager"></div>
+{PAGER_JS}
 <p style="margin-top:2rem;font-size:.95rem;color:var(--muted)">The daily devotional distills these same messages for each day &mdash; <a href="https://jewelcitychurchgombe.github.io/jewel-city-devotional/">browse the devotional archive</a>.</p>
 </div></section>'''
 start=media.index('<section class="section section-alt">')
