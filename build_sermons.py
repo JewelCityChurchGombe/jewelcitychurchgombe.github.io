@@ -99,7 +99,8 @@ def _is_meta_line(line, title):
     if "sermon manuscript" in tl: return True
     if re.search(r"refined manuscript|prepared from the suppl",tl): return True
     nt=_norm(l)
-    if nt and _norm(title) and (nt==_norm(title) or (len(l)<120 and _norm(title) in nt)): return "TITLE"
+    tt=_norm(title)
+    if nt and tt and (nt==tt or (len(l)<120 and tt in nt) or (len(l)<120 and (nt.startswith(tt[:25]) or tt.startswith(nt[:25])))): return "TITLE"
     return False
 
 def clean_body(body, title):
