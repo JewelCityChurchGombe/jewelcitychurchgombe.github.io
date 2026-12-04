@@ -72,6 +72,7 @@ for path in sorted(glob.glob("_txt/*.txt")):
     date=ov.get("date",d.get("Date","")).strip()
     preacher=d.get("Preacher","").strip()
     slug=re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")[:60] or key
+    if len(slug)==60 and "-" in slug: slug=slug[:slug.rfind("-")]
     while slug in used: slug=(slug+"-2")[:60]
     used.add(slug)
     items.append(dict(key=key,title=title,date=date,preacher=preacher,slug=slug,

@@ -115,3 +115,15 @@ footer.site ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}
 .pager button:hover:not(:disabled){border-color:var(--gold)}
 .pager button.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
 .pager button:disabled{opacity:.35;cursor:default}
+/* Nuggets */
+.nugget-featured{background:var(--maroon);color:var(--cream);border-radius:18px;padding:2.8rem 2.6rem 2.4rem;margin:0 auto 1.4rem;max-width:880px}
+.nugget-featured blockquote{font-family:'Cormorant Garamond',serif;font-size:1.65rem;line-height:1.45;margin:0 0 1.1rem;font-weight:600}
+.nugget-featured .nq-src{color:var(--gold-soft)}
+.nugget-grid{margin-top:0}
+.nugget-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.9rem 1.8rem;position:relative}
+.nugget-card::before{content:"";display:block;width:38px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:1.1rem}
+.nugget-card blockquote{font-family:'Cormorant Garamond',serif;font-size:1.24rem;line-height:1.5;margin:0 0 1.1rem;color:var(--maroon-deep);font-weight:600}
+.nq-src{font-size:.88rem;font-weight:600;text-decoration:none;border-bottom:1px solid transparent}
+.nugget-card .nq-src{color:var(--maroon)}
+.nq-src:hover{border-bottom-color:currentColor}
+@media(max-width:640px){.nugget-featured{padding:2.2rem 1.7rem}.nugget-featured blockquote{font-size:1.35rem}}
