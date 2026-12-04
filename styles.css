@@ -91,3 +91,21 @@ footer.site ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}
 .linkcard{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem;transition:.2s}
 .linkcard:hover{box-shadow:0 10px 26px rgba(46,6,12,.1);transform:translateY(-2px)}
 .linkcard .go{color:var(--gold);font-weight:600;font-size:.85rem;margin-top:.8rem;display:inline-block}
+
+/* Message archive: sermon transcript cards */
+.sermon-grid{display:grid;gap:1.3rem;grid-template-columns:repeat(3,1fr)}
+.sermon-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.5rem;box-shadow:0 8px 24px rgba(46,6,12,.05);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.sermon-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(46,6,12,.1)}
+.sermon-card .s-date{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.55rem}
+.sermon-card .s-tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.28rem .85rem;font-size:.72rem;color:var(--maroon);font-weight:600;margin-bottom:.7rem}
+.sermon-card h3{font-size:1.26rem;margin:0 0 .5rem}
+.sermon-card p{color:var(--muted);font-size:.93rem;margin:0 0 1rem}
+.sermon-card .go{color:var(--maroon);font-weight:600;font-size:.86rem}
+/* Full transcript page */
+.transcript-head{max-width:52rem}
+.transcript-body{max-width:46rem}
+.transcript-body p{margin-bottom:1.15rem}
+.back-link{margin-top:2.2rem}
+.back-link a{color:var(--maroon);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+@media(max-width:960px){.sermon-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.sermon-grid{grid-template-columns:1fr}}
