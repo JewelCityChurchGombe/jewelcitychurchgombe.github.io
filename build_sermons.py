@@ -11,6 +11,8 @@ OVERRIDES = {
  "s15": {"title": "The Treasures of God, the Life of the Spirit, and the Race of Faith"},
  "s32": {"title": "The Place That Feeds You"},
  "s41": {"date": "2026-10-11"},
+ "s33": {"title": "The Urgency to Pray and Shift"},
+ "s29": {"title": "The Succession of the Seed: From Angelic Administration to the Commonwealth of the Nations"},
 }
 PROGRAMMES = ["Revelation Hour","School of the Spirit","Sunday Service","Prayer Meeting","Prayer Retreat","Friday Prayers","Youth Service","Kumo Outreach"]
 
@@ -22,6 +24,124 @@ def meta(text):
             k,v=line.split(": ",1); d[k.strip()]=v.strip()
     body=text.split("\n\n",1)[1] if "\n\n" in text else ""
     return d, body
+
+SMALL_CAPS=str.maketrans("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡxʏᴢ",
+                          "ABCDEFGHIJKLMNOPRSTUVWXYZ")
+
+def _fold(l):
+    return unicodedata.normalize("NFKC", l.translate(SMALL_CAPS))
+
+def _norm(x):
+    x=x.replace("&"," and ")
+    x=re.sub(r"\bthe\b","",x.lower())
+    return re.sub(r"[^a-z0-9]","",x)
+
+PROGS_LC=[p.lower() for p in PROGRAMMES]
+MONTHS=r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+NAME_RE=r"(pst|pastor|rev|evang|evangelist|brother|bro|sis|sister|mr|mrs|dr|minister)"
+
+def _label_preacher(tl):
+    m=re.search(r"(?:preacher|speaker|minister|ministering)\s*[:|-]\s*([A-Za-z .'\-]{3,45})",tl)
+    if m:
+        n=m.group(1).strip().rstrip(".,")
+        return n.title() if n.isupper() else n
+    return None
+
+def _title_word_preacher(tl):
+    m=re.match(NAME_RE+r"\.?\s+([A-Za-z .'\-]{3,45})",tl)
+    if not m: return None
+    n=m.group(2).strip()
+    for cut in ["|","\u2022","\u2014","\u2013",","]:
+        if cut in n: n=n.split(cut)[0].strip()
+    n=re.split(r"\s+"+MONTHS,n)[0].strip().rstrip(".,")
+    if n.lower() in ("shumaka",): return True   # junk name: drop, don't reuse
+    if not re.match(r"(pst|pastor|rev|sis|brother|bro|mr|mrs|dr|evang)",n.lower()): n="Pastor "+n
+    return n.title() if n.isupper() else n
+
+def _is_meta_line(line, title):
+    """A header/front-matter line of the source document (church name, program,
+    date, preacher, echoed title). Returns False to keep, 'PREACHER:<name>' or
+    True to drop, 'TITLE' when the drop reason is a title echo."""
+    l=_fold(line).strip()
+    if not l: return True
+    if len(l)>130: return False
+    tl=l.lower()
+    p=_label_preacher(tl)
+    if p: return "PREACHER:"+p
+    m=re.match(r"^by\s+(brother|pastor|pst|rev|mr|mrs|dr|sister|evangelist)\b\s*(.*)$",tl)
+    if m:
+        n=m.group(2).split("|")[0]
+        n=re.split(r"\s+"+MONTHS,n)[0].strip().rstrip(".,")
+        if not n: return True
+        return "PREACHER:"+ (m.group(1).capitalize()+" "+n.title()).strip()
+    m=re.match(r"^sunday sermon by\s+(.+)$",tl)
+    if m:
+        n=re.split(r"\s+\d",m.group(1))[0].strip().rstrip(".,")
+        return "PREACHER:"+n.title()
+    p=_title_word_preacher(tl)
+    if p: return True if p is True else "PREACHER:"+p
+    if re.match(r"^[A-Z][a-z]+(?: [A-Z][a-z']+){1,3}$",l) and len(l)<50:
+        if not re.search(r"revelation|meekness|kingdom|spirit|heaven|faith|grace|mercy|righteous|lord|christ|jesus|god|prayer|glory|power|love|peace|truth|word|cross|church|gospel|light|fire|nation|dominion|counsel|watcher|altar|mantle|seed|gates|blessed|curse|wine|bread|water|hunger|youth|remembrance|manuscript|sermon|notes|introduction|scripture|subtitle|theme|testimony",tl):
+            return "PREACHER:"+l
+    if "jewel city" in tl: return True
+    if re.match(r"^(programme|program|event|theme|topic|date|time|venue)\b",tl) and len(l)<90: return True
+    if re.match(r"^sermon( notes| manuscript)?$|^manuscript$",tl): return True
+    for prog in PROGS_LC:
+        if tl.startswith(prog) and len(l)<90: return True
+        if prog in tl and re.search(r"\d{1,2}(st|nd|rd|th)?\s+"+MONTHS+r"\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\b",tl) and len(l)<110: return True
+    if re.match(r"^sos\b",tl) and len(l)<60: return True
+    if re.match(r"^sunday sermon\b",tl) and len(l)<70: return True
+    if re.match(r"^a?\s*(mon|tues|wednes|thurs|fri|satur|sun)day\b",tl) and re.search(r"\d",l): return True
+    if re.match(r"^(jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{4}$",tl): return True
+    if re.search(r"\d{1,2}(st|nd|rd|th)?\s+"+MONTHS+r"\b",tl) and len(l)<80: return True
+    if re.match(r"^\d{1,3}$",l): return True
+    if re.match(r"^page\s+\d+(\s+of\s+\d+)?$",tl): return True
+    if "sermon manuscript" in tl: return True
+    if re.search(r"refined manuscript|prepared from the suppl",tl): return True
+    nt=_norm(l)
+    if nt and _norm(title) and (nt==_norm(title) or (len(l)<120 and _norm(title) in nt)): return "TITLE"
+    return False
+
+def clean_body(body, title):
+    """Drop the source document's own header block (repeated church/program/date/
+    preacher/title lines) from the start of the body, plus page-number footers, so
+    every transcript page opens on the sermon content itself."""
+    paras=body.split("\n\n"); out=[]; stop=len(paras); preacher=None
+    for idx,p in enumerate(paras):
+        if idx>=4: stop=idx; break
+        keep=[]; prev=None
+        for l in p.split("\n"):
+            m=_is_meta_line(l,title)
+            if m:
+                if isinstance(m,str) and m.startswith("PREACHER:") and preacher is None: preacher=m[9:]
+                prev="TITLE" if m=="TITLE" else None
+                continue
+            # a short all-caps line right after a stripped title echo is a wrapped
+            # title fragment ("OF GOD TO PERFECTION"), not content
+            if prev=="TITLE" and not keep and l.strip().isupper() and len(l.strip())<45 and not re.search(r"\d",l):
+                continue
+            keep.append(l); prev=None
+        if keep:
+            out.append("\n".join(keep)); stop=idx+1; break
+    final=[]
+    for p in out+paras[stop:]:
+        lines=[]
+        for l in p.split("\n"):
+            lf=_fold(l).strip()
+            if re.match(r"^\d{1,3}$",lf) or re.match(r"^page\s+\d+(\s+of\s+\d+)?$",lf.lower()) or ("jewel city" in lf.lower() and re.search(r"page\s+\d+",lf.lower())):
+                continue
+            lines.append(l)
+        p="\n".join(lines)
+        if p.strip(): final.append(p)
+    return "\n\n".join(final), preacher
+
+
+def fmt_par(p):
+    t=html.escape(p.strip())
+    t=re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t=re.sub(r"\*([^*]+)\*", r"<strong>\1</strong>", t)
+    return t.replace("*","")
+
 
 def programme(body):
     head=" ".join(body.split("\n")[:20])
@@ -68,9 +188,11 @@ for path in sorted(glob.glob("_txt/*.txt")):
     d,body=meta(open(path).read())
     key=d.get("Key",os.path.basename(path)[:-4])
     ov=OVERRIDES.get(key,{})
-    title=ov.get("title",d.get("Title","Untitled")).strip()
+    title=ov.get("title",d.get("Title","Untitled")).strip().strip("*").strip()
     date=ov.get("date",d.get("Date","")).strip()
     preacher=d.get("Preacher","").strip()
+    body,found=clean_body(body,title)
+    preacher=preacher or found or ""
     slug=re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")[:60] or key
     if len(slug)==60 and "-" in slug: slug=slug[:slug.rfind("-")]
     while slug in used: slug=(slug+"-2")[:60]
@@ -82,7 +204,7 @@ items.sort(key=lambda x:(x["date"],x["key"]),reverse=True)
 
 os.makedirs("transcripts",exist_ok=True)
 for it in items:
-    paras="".join(f"<p>{html.escape(p.strip())}</p>" for p in it["body"].split("\n\n") if p.strip())
+    paras="".join(f"<p>{fmt_par(p)}</p>" for p in it["body"].split("\n\n") if p.strip())
     tag=f'<span class="s-tag">{html.escape(it["prog"])}</span>' if it["prog"] else ""
     pre=f'<p class="t-meta">Preached by {html.escape(it["preacher"])} &middot; {fmt_date(it["date"])}</p>' if it["preacher"] else f'<p class="t-meta">{fmt_date(it["date"])}</p>'
     page=f"""<!doctype html>
