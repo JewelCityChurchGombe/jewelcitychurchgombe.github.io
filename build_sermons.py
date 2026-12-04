@@ -113,6 +113,12 @@ for it in items:
 </html>"""
     with open(f"transcripts/{it['slug']}.html","w") as f: f.write(page)
 
+import glob as _glob
+_written={f"transcripts/{it['slug']}.html" for it in items}
+for _f in _glob.glob("transcripts/*.html"):
+    if _f not in _written:
+        os.remove(_f); print("removed stale:", _f)
+
 cards=[]
 for it in items:
     tag=f'<span class="s-tag">{html.escape(it["prog"])}</span>' if it["prog"] else ""
