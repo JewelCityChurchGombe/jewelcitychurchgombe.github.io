@@ -25,8 +25,23 @@ def meta(text):
 
 def programme(body):
     head=" ".join(body.split("\n")[:20])
+
     for p in PROGRAMMES:
         if p.lower() in head.lower(): return p
+    return ""
+
+PROGRAM_BY_WEEKDAY={0:"School of the Spirit",2:"Revelation Hour",4:"Prayer Meeting",6:"Sunday Service"}
+UNDATED_KEYS={"s51","s55","s56","s63","s65"}
+import unicodedata
+def programme_weekday(iso):
+    y,m,dd=map(int,iso.split("-"))
+    return PROGRAM_BY_WEEKDAY.get(datetime.date(y,m,dd).weekday(),"")
+def programme_undated(body):
+    t=unicodedata.normalize("NFKC"," ".join(body.split("\n")[:30])).lower()
+    if re.search(r"\bsos\b",t) or "school of the spirit" in t: return "School of the Spirit"
+    if "revelation hour" in t: return "Revelation Hour"
+    if "sunday sermon" in t or "sunday service" in t: return "Sunday Service"
+    if "prayer meeting" in t or "prayer retreat" in t: return "Prayer Meeting"
     return ""
 
 def fmt_date(iso):
@@ -60,7 +75,7 @@ for path in sorted(glob.glob("_txt/*.txt")):
     while slug in used: slug=(slug+"-2")[:60]
     used.add(slug)
     items.append(dict(key=key,title=title,date=date,preacher=preacher,slug=slug,
-                      prog=programme(body),body=body,words=len(body.split())))
+                      prog=(programme_undated(body) if key in UNDATED_KEYS else programme_weekday(date)),body=body,words=len(body.split())))
 
 items.sort(key=lambda x:(x["date"],x["key"]),reverse=True)
 
