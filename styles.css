@@ -108,13 +108,13 @@ footer.site h4{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.15r
 footer.site a:hover{color:#fff}
 footer.site ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:2.4rem;padding-top:1.4rem;font-size:.8rem;color:#A98F8F;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.pagehead{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-about.jpg") center/cover no-repeat,var(--maroon);color:#fff;padding:3.6rem 0}
-.ph-leadership{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-leadership.jpg") center/cover no-repeat,var(--maroon)}
-.ph-ministries{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-ministries.jpg") center/cover no-repeat,var(--maroon)}
-.ph-media{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-media.jpg") center/cover no-repeat,var(--maroon)}
-.ph-give{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-give.jpg") center/cover no-repeat,var(--maroon)}
-.ph-contact{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-contact.jpg") center/cover no-repeat,var(--maroon)}
-.band.word-band{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-word.jpg") center/cover no-repeat,var(--maroon)}
+.pagehead{background:linear-gradient(150deg,rgba(46,6,12,.93) 0%,rgba(74,12,21,.82) 45%,rgba(110,18,32,.6) 100%),url("photos/band-about.jpg") center/cover no-repeat,var(--maroon);color:#fff;padding:3.6rem 0}
+.ph-leadership{background:linear-gradient(150deg,rgba(46,6,12,.93) 0%,rgba(74,12,21,.82) 45%,rgba(110,18,32,.6) 100%),url("photos/band-leadership.jpg") center/cover no-repeat,var(--maroon)}
+.ph-ministries{background:linear-gradient(150deg,rgba(46,6,12,.93) 0%,rgba(74,12,21,.82) 45%,rgba(110,18,32,.6) 100%),url("photos/band-ministries.jpg") center/cover no-repeat,var(--maroon)}
+.ph-media{background:linear-gradient(150deg,rgba(46,6,12,.93) 0%,rgba(74,12,21,.82) 45%,rgba(110,18,32,.6) 100%),url("photos/band-media.jpg") center/cover no-repeat,var(--maroon)}
+.ph-give{background:linear-gradient(150deg,rgba(46,6,12,.93) 0%,rgba(74,12,21,.82) 45%,rgba(110,18,32,.6) 100%),url("photos/band-give.jpg") center/cover no-repeat,var(--maroon)}
+.ph-contact{background:linear-gradient(150deg,rgba(46,6,12,.93) 0%,rgba(74,12,21,.82) 45%,rgba(110,18,32,.6) 100%),url("photos/band-contact.jpg") center/cover no-repeat,var(--maroon)}
+.band.word-band{background:linear-gradient(150deg,rgba(46,6,12,.93) 0%,rgba(74,12,21,.82) 45%,rgba(110,18,32,.6) 100%),url("photos/band-word.jpg") center/cover no-repeat,var(--maroon)}
 .pagehead h1{color:#fff;font-size:clamp(2rem,5vw,3rem);margin:.5rem 0 .6rem}
 .pagehead p{color:#EBD9D9;max-width:600px}
 .linkcard{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem;transition:.2s}
