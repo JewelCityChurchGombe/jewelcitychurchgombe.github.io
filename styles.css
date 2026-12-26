@@ -166,7 +166,7 @@ footer.site ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}
 figure.story-photo{margin:0}
 figure.story-photo.side-photo{max-width:540px;margin:1.5rem auto 0}
 @media(min-width:900px){figure.story-photo.side-photo{margin:1.6rem 0 0}}
-.story-photo img{width:100%;border-radius:18px;box-shadow:0 16px 40px rgba(46,6,12,.16)}
+.story-photo img{width:100%;height:auto;border-radius:18px;box-shadow:0 16px 40px rgba(46,6,12,.16)}
 .pulpit-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
 .pulpit-row figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 12px 32px rgba(46,6,12,.14)}
 .pulpit-row img{width:100%;height:100%;object-fit:cover}
