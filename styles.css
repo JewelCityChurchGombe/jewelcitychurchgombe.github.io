@@ -70,17 +70,19 @@ nav.links.open{display:flex}
 /* people */
 .person{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2rem 1.6rem;text-align:center}
 .person .avatar{width:92px;height:92px;border-radius:50%;background:linear-gradient(145deg,var(--maroon),var(--maroon-dark));color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2rem;margin:0 auto 1.1rem}
+.person .avatar.photo{overflow:hidden;padding:0}
+.person .avatar.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.person .team-photo{width:100%;height:210px;object-fit:cover;object-position:center 28%;border-radius:14px;margin:0 auto 1.1rem;display:block;box-shadow:0 10px 26px rgba(46,6,12,.14)}
 .person h3{font-size:1.25rem}
 .person .role{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:.3rem 0 .8rem}
 .person p{color:var(--muted);font-size:.92rem}
 /* contact */
 .facts{display:grid;gap:1rem;margin-top:1.4rem}
-.facts div{display:flex;gap:.9rem;align-items:flex-start}
+.facts div{display:block}
 .facts strong{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
 /* facts rows: stack on small screens so long values (the office email) never overflow */
 .facts span{overflow-wrap:anywhere}
 @media(max-width:640px){
-.facts div{display:block}
 .facts strong{margin-bottom:.35rem}
 .facts span{font-size:.95rem}
 .split{gap:2rem}
@@ -106,7 +108,13 @@ footer.site h4{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.15r
 footer.site a:hover{color:#fff}
 footer.site ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:2.4rem;padding-top:1.4rem;font-size:.8rem;color:#A98F8F;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.pagehead{background:linear-gradient(150deg,var(--maroon-deep),var(--maroon));color:#fff;padding:3.6rem 0}
+.pagehead{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-about.jpg") center/cover no-repeat,var(--maroon);color:#fff;padding:3.6rem 0}
+.ph-leadership{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-leadership.jpg") center/cover no-repeat,var(--maroon)}
+.ph-ministries{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-ministries.jpg") center/cover no-repeat,var(--maroon)}
+.ph-media{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-media.jpg") center/cover no-repeat,var(--maroon)}
+.ph-give{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-give.jpg") center/cover no-repeat,var(--maroon)}
+.ph-contact{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-contact.jpg") center/cover no-repeat,var(--maroon)}
+.band.word-band{background:linear-gradient(150deg,rgba(46,6,12,.94),rgba(74,12,21,.86) 55%,rgba(110,18,32,.72)),url("photos/band-word.jpg") center/cover no-repeat,var(--maroon)}
 .pagehead h1{color:#fff;font-size:clamp(2rem,5vw,3rem);margin:.5rem 0 .6rem}
 .pagehead p{color:#EBD9D9;max-width:600px}
 .linkcard{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem;transition:.2s}
@@ -155,6 +163,8 @@ footer.site ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}
 .photo-strip img{width:100%;height:100%;object-fit:cover}
 .photo-strip.two{grid-template-columns:repeat(2,1fr)}
 figure.story-photo{margin:0}
+figure.story-photo.side-photo{max-width:540px;margin:1.5rem auto 0}
+@media(min-width:900px){figure.story-photo.side-photo{margin:1.6rem 0 0}}
 .story-photo img{width:100%;border-radius:18px;box-shadow:0 16px 40px rgba(46,6,12,.16)}
 .pulpit-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
 .pulpit-row figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 12px 32px rgba(46,6,12,.14)}
