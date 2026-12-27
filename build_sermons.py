@@ -277,7 +277,7 @@ archive=f'''<section class="section section-alt" id="archive-top"><div class="co
 </div>
 <div class="pager" id="sermon-pager"></div>
 {PAGER_JS}
-<p style="margin-top:2rem;font-size:.95rem;color:var(--muted)">The daily devotional distills these same messages for each day &mdash; <a href="https://jewelcitychurchgombe.github.io/jewel-city-devotional/">browse the devotional archive</a>.</p>
+<p style="margin-top:2rem;font-size:.95rem;color:var(--muted)">The daily devotional distills these same messages for each day &mdash; <a href="https://jewelcitychurchgombe.github.io/word-devotional/">browse the devotional archive</a>.</p>
 </div></section>'''
 start=media.index('<section class="section section-alt" id="archive-top">')
 end=media.index('<footer class="site"')
