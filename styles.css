@@ -73,6 +73,7 @@ nav.links.open{display:flex}
 .person .avatar.photo{overflow:hidden;padding:0}
 .person .avatar.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .person .team-photo{width:100%;height:210px;object-fit:cover;object-position:center 28%;border-radius:14px;margin:0 auto 1.1rem;display:block;box-shadow:0 10px 26px rgba(46,6,12,.14)}
+.person .team-banner{width:100%;height:auto;border-radius:14px;margin:0 auto 1.1rem;display:block;box-shadow:0 10px 26px rgba(46,6,12,.14)}
 .person h3{font-size:1.25rem}
 .person .role{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:.3rem 0 .8rem}
 .person p{color:var(--muted);font-size:.92rem}
