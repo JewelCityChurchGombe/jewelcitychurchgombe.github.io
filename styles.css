@@ -181,3 +181,14 @@ figure.story-photo.side-photo{max-width:540px;margin:1.5rem auto 0}
 .card.photo p{color:#F2E6E6;text-shadow:0 1px 4px rgba(24,3,8,.6)}
 .card.photo .time{color:var(--gold-soft)}
 .card.photo .accent{display:none}
+
+/* Photo marquee: auto-sliding loop of photos, Dribbble-style, no captions */
+.photo-marquee{overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee-slide 110s linear infinite}
+.marquee-set{display:flex;list-style:none;gap:1rem;padding-right:1rem;margin:0}
+.slide{flex:0 0 auto;width:290px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(46,6,12,.14)}
+.slide img{width:100%;height:100%;object-fit:cover}
+@keyframes marquee-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.photo-marquee:hover .marquee-track,.photo-marquee:focus-within .marquee-track{animation-play-state:paused}
+@media(max-width:640px){.slide{width:210px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.photo-marquee{overflow-x:auto}}
